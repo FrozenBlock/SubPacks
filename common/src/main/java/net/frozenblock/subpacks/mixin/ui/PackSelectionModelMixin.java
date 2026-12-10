@@ -19,7 +19,7 @@ package net.frozenblock.subpacks.mixin.ui;
 
 import java.util.List;
 import net.frozenblock.subpacks.impl.DeclaredPack;
-import net.frozenblock.subpacks.impl.SubPacksPlatform;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.frozenblock.subpacks.impl.data.DataContext;
 import net.frozenblock.subpacks.impl.data.FolderPacks;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
@@ -51,7 +51,7 @@ public class PackSelectionModelMixin {
 
 		for (Pack pack : this.repository.getSelectedPacks()) {
 			final DeclaredPack declared = context.declared(pack.getId());
-			if (declared != null && !declared.settings().isEmpty() && SubPacksPlatform.INSTANCE.isHidden(pack) && !this.selected.contains(pack)) {
+			if (declared != null && !declared.settings().isEmpty() && SubPacksPlatform.isHidden(pack) && !this.selected.contains(pack)) {
 				this.selected.add(pack);
 			}
 		}

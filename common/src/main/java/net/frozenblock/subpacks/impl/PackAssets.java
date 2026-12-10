@@ -31,6 +31,7 @@ import java.util.zip.ZipFile;
 import net.frozenblock.subpacks.mixin.FileResourcesSupplierAccessor;
 import net.frozenblock.subpacks.mixin.OverlayedPackResourcesAccessor;
 import net.frozenblock.subpacks.mixin.PathResourcesSupplierAccessor;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.minecraft.server.packs.FilePackResources;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
@@ -77,7 +78,7 @@ public final class PackAssets {
 	}
 
 	private static Map<String, Boolean> opened(PackLocationInfo location, Pack.ResourcesSupplier resources, Pack.Metadata metadata, List<String> folders) {
-		final List<PackResources> opened = resources.openResources(location, SubPacksPlatform.INSTANCE.withOverlays(metadata, folders)).toList();
+		final List<PackResources> opened = resources.openResources(location, SubPacksPlatform.withOverlays(metadata, folders)).toList();
 		try {
 			if (opened.size() != 1 || !(opened.getFirst() instanceof OverlayedPackResourcesAccessor overlayed)) return all(folders, true);
 

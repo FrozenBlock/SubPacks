@@ -17,7 +17,7 @@
 
 package net.frozenblock.subpacks.neoforge;
 
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.api.SubPacksApi;
 import net.frozenblock.subpacks.impl.SubPacksConfig;
 import net.frozenblock.subpacks.impl.data.DataPackPayloads;
@@ -29,7 +29,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 
-@Mod(value = SubPacks.MOD_ID, dist = Dist.CLIENT)
+@Mod(value = SubPacksConstants.MOD_ID, dist = Dist.CLIENT)
 public final class SubPacksNeoForgeClient {
 
 	public SubPacksNeoForgeClient(ModContainer container, IEventBus bus) {

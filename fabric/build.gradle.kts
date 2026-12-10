@@ -21,19 +21,22 @@ val modmenu_version: String by project
 val run_sodium: String by project
 val shouldRunSodium = run_sodium == "true"
 
-base {
-    archivesName = archives_base_name
-}
-
-version = getModVersion()
 group = maven_group
-
-tasks.jar {
-    archiveClassifier.set("fabric")
-}
 
 fabric {
     dependOn(project(":$subproject_prefix-common"))
+    accessWidener(project(":$subproject_prefix-common"))
+    dataGen {
+        owner = project(":$subproject_prefix-common")
+        splitSourceSet("datagen")
+    }
+}
+
+loom {
+    enableTransitiveAccessWideners = true
+    interfaceInjection {
+        enableDependencyInterfaceInjection = true
+    }
 }
 
 repositories {
@@ -42,14 +45,19 @@ repositories {
             includeGroup("com.terraformersmc")
         }
     }
+    flatDir {
+        dirs("libs")
+    }
 }
 
 dependencies {
+    // Sodium
     if (shouldRunSodium)
         implementation("net.caffeinemc:sodium-fabric:$sodium_version")
     else
         compileOnly("net.caffeinemc:sodium-fabric:$sodium_version")
 
+    // Mod Menu
     compileOnly("com.terraformersmc:modmenu:$modmenu_version") {
         isTransitive = false
     }
@@ -81,30 +89,18 @@ artifacts {
     archives(javadocJar)
 }
 
-val release = findProperty("releaseType") == "stable"
 
-fun getModVersion(): String {
-    var version = "$mod_version-mc$minecraft_version"
-
-    if (!release) {
-        version += "-unstable"
-    }
-
-    return version
-}
-
-val changelogText = run {
-    val split = rootProject.file("CHANGELOG.md").readText().split("-----------------")
-    check(split.size == 2) { "Malformed changelog" }
-    split[1].trim()
-}
 
 upload {
-    maven {
-        name.set("$mod_id-fabric")
+    curseforge {
+        dependencies {
+            required("fabric-api")
+        }
     }
 
-    forEach {
-        changelog = changelogText
+    modrinth {
+        dependencies {
+            required("fabric-api")
+        }
     }
 }

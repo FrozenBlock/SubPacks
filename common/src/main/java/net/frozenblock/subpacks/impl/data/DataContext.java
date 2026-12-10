@@ -35,7 +35,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.api.SubPackCondition;
 import net.frozenblock.subpacks.api.SubPackDeclaration;
 import net.frozenblock.subpacks.api.SubPackDeclaration.Setting;
@@ -46,7 +46,7 @@ import net.frozenblock.subpacks.impl.ModSettings;
 import net.frozenblock.subpacks.impl.PackNames;
 import net.frozenblock.subpacks.impl.SubPackStore;
 import net.frozenblock.subpacks.impl.SubPackTests;
-import net.frozenblock.subpacks.impl.SubPacksPlatform;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.frozenblock.subpacks.mixin.PackRepositoryAccessor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackMetadataResources;
@@ -62,7 +62,7 @@ import org.slf4j.Logger;
 
 public final class DataContext {
 	private static final Logger LOGGER = LogUtils.getLogger();
-	private static final String FOLDER = SubPacks.MOD_ID;
+	private static final String FOLDER = SubPacksConstants.MOD_ID;
 	private static final String EXTENSION = ".settings";
 	private static final MetadataSectionType<Dynamic<?>> SECTION = new MetadataSectionType<>("subpacks", Codec.PASSTHROUGH);
 	private static final ThreadLocal<@Nullable DataContext> READING = new ThreadLocal<>();
@@ -382,7 +382,7 @@ public final class DataContext {
 		}
 		final List<String> before = this.mounted.put(pack.getId(), List.copyOf(mounted));
 		if (!mounted.equals(before) && !mounted.isEmpty()) LOGGER.info("Mounting subpacks {} for data pack {}", mounted, pack.getId());
-		return mounted.isEmpty() ? metadata : SubPacksPlatform.INSTANCE.withOverlays(metadata, List.copyOf(overlays));
+		return mounted.isEmpty() ? metadata : SubPacksPlatform.withOverlays(metadata, List.copyOf(overlays));
 	}
 
 	public boolean mountedAny(String packId) {

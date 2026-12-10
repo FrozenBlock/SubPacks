@@ -27,10 +27,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.api.SubPackCondition;
 import net.frozenblock.subpacks.api.SubPackTestType;
 import net.frozenblock.subpacks.impl.data.DataContext;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -42,7 +43,7 @@ import org.slf4j.Logger;
 // Plain maps, as registries freeze before packs are read.
 public final class SubPackTests {
 	private static final Logger LOGGER = LogUtils.getLogger();
-	public static final Identifier SETTING = SubPacks.id("setting");
+	public static final Identifier SETTING = SubPacksConstants.id("setting");
 	private static final Map<Side, Types> SIDES = new EnumMap<>(Side.class);
 	private static final Set<Object> REPORTED = ConcurrentHashMap.newKeySet();
 	private static final AtomicBoolean CHANGED = new AtomicBoolean();
@@ -51,7 +52,7 @@ public final class SubPackTests {
 	static {
 		for (Side side : Side.values()) SIDES.put(side, new Types(side));
 
-		final SubPackTestType mod = SubPackTestType.state(SubPacksPlatform.INSTANCE::isModLoaded)
+		final SubPackTestType mod = SubPackTestType.state(SubPacksPlatform::isModLoaded)
 			.validate(target -> ModSettings.MOD_ID.matcher(target).matches() ? DataResult.success(target) : DataResult.error(() -> "not a mod id"));
 		final SubPackTestType config = SubPackTestType.value(SubPackTests::config).validate(SubPackTests::configTarget);
 		for (Side side : Side.values()) {
@@ -65,16 +66,16 @@ public final class SubPackTests {
 			SubPackTestType.contains(SubPackTests::builtInRegistryContains).validate(Identifier::read).validateEntry(Identifier::read)
 		);
 		builtIn(Side.DATA, "feature", SubPackTestType.state(target -> featureEnabled(target, DataContext.features())).validate(Identifier::read));
-		if (SubPacksPlatform.INSTANCE.isClient()) ResourceTests.register();
+		if (SubPacksPlatform.isClient()) ResourceTests.register();
 	}
 
 	static void builtIn(Side side, String name, SubPackTestType type) {
-		SIDES.get(side).types.put(SubPacks.id(name), type);
+		SIDES.get(side).types.put(SubPacksConstants.id(name), type);
 	}
 
 	public static void register(Side side, Identifier id, SubPackTestType type) {
 		final String namespace = id.getNamespace();
-		if (namespace.equals(SubPacks.MOD_ID) || namespace.equals(Identifier.DEFAULT_NAMESPACE)) {
+		if (namespace.equals(SubPacksConstants.MOD_ID) || namespace.equals(Identifier.DEFAULT_NAMESPACE)) {
 			throw new IllegalArgumentException("Register condition test type " + id + " under your mod's namespace, not " + namespace);
 		}
 		final Types types = SIDES.get(side);
@@ -82,9 +83,10 @@ public final class SubPackTests {
 			throw new IllegalArgumentException("Condition test type " + id + " is already registered for " + side.name().toLowerCase() + " packs");
 		}
 
-		if (!SubPacksPlatform.INSTANCE.isModLoaded(namespace)) {
+		if (!SubPacksPlatform.isModLoaded(namespace)) {
 			LOGGER.warn("Condition test type {} is not named after a loaded mod", id);
 		}
+
 		types.problems.clear();
 		if (types.provided && side == Side.RESOURCE) {
 			LOGGER.info("Condition test type {} was registered after packs were first read; they are tested again", id);
@@ -121,7 +123,7 @@ public final class SubPackTests {
 		final List<String> names = new ArrayList<>();
 		names.add(SETTING.getPath());
 		for (Identifier id : SIDES.get(PARSING.get()).types.keySet()) {
-			if (id.getNamespace().equals(SubPacks.MOD_ID)) names.add(id.getPath());
+			if (id.getNamespace().equals(SubPacksConstants.MOD_ID)) names.add(id.getPath());
 		}
 		names.subList(1, names.size()).sort(null);
 		return names;
@@ -139,7 +141,7 @@ public final class SubPackTests {
 		if (!REPORTED.add(List.of(side, type))) return;
 
 		final String packs = side == Side.DATA ? "data pack" : "resource pack";
-		if (SubPacksPlatform.INSTANCE.isModLoaded(type.getNamespace())) {
+		if (SubPacksPlatform.isModLoaded(type.getNamespace())) {
 			LOGGER.warn(
 				"A {} tests '{}', which {} does not provide for {}s. The test fails.",
 				packs, type, type.getNamespace(), packs
@@ -217,7 +219,7 @@ public final class SubPackTests {
 
 				this.providing = true;
 				try {
-					for (SubPacksPlatform.TestProvider provider : SubPacksPlatform.INSTANCE.testProviders()) {
+					for (SubPacksPlatform.TestProvider provider : SubPacksPlatform.testProviders()) {
 						try {
 							if (this.side == Side.RESOURCE) {
 								provider.create().get().registerTestTypes((id, type) -> register(this.side, id, type));

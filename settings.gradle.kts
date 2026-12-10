@@ -26,14 +26,15 @@ pluginManagement {
     }
 }
 
-val neoforgeSnapshotMaven = settings.providers.gradleProperty("neoforge_snapshot_maven").orNull
-if (!neoforgeSnapshotMaven.isNullOrBlank()) {
-    pluginManagement {
-        repositories {
-            maven(neoforgeSnapshotMaven) { name = "NeoForge Snapshots" }
-        }
-    }
-}
+localPluginRepository(
+    "GradleHelper",
+    enabled = true
+)
+
+localPluginRepository(
+    "candlelight",
+    enabled = true
+)
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version("1.0.0")
@@ -62,4 +63,29 @@ if (Constants.FABRIC) {
 if (Constants.NEOFORGE) {
     include("sp-neoforge")
     project(":sp-neoforge").projectDir = file("neoforge")
+}
+
+fun localPluginRepository(repo: String, enabled: Boolean = true) {
+    if (!enabled) return
+    println("Attempting to include local plugin build $repo")
+
+    val github = System.getenv("GITHUB_ACTIONS") == "true"
+
+    var path = "../$repo"
+    var file = File(path)
+
+    if (github) {
+        path = repo
+        file = File(path)
+        println("Running on GitHub")
+    }
+
+    if (file.exists()) {
+        pluginManagement {
+            includeBuild(path)
+        }
+        println("Included local plugin build $repo")
+    } else {
+        println("Local plugin build $repo not found")
+    }
 }

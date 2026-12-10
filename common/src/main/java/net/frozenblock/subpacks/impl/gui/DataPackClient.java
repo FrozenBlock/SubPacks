@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
-import net.frozenblock.subpacks.impl.SubPacksPlatform;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.frozenblock.subpacks.impl.data.DataPackPayloads;
 import net.frozenblock.subpacks.impl.data.FolderPacks;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
@@ -64,7 +64,7 @@ public final class DataPackClient {
 	public static void update(Button button) {
 		final Minecraft minecraft = Minecraft.getInstance();
 		final IntegratedServer local = minecraft.getSingleplayerServer();
-		final boolean installed = SubPacksPlatform.INSTANCE.canSendToServer(DataPackPayloads.Request.PACKET_TYPE);
+		final boolean installed = SubPacksPlatform.canSendToServer(DataPackPayloads.Request.PACKET_TYPE);
 		final boolean hardcore = local != null && local.isHardcore();
 		final boolean gamemaster = minecraft.player != null && minecraft.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
 		button.active = installed && !hardcore && gamemaster;
@@ -77,7 +77,7 @@ public final class DataPackClient {
 
 		waiting = screen;
 		asked = now;
-		SubPacksPlatform.INSTANCE.sendToServer(DataPackPayloads.Request.INSTANCE);
+		SubPacksPlatform.sendToServer(DataPackPayloads.Request.INSTANCE);
 	}
 
 	public static void receive(DataPackPayloads.State state) {
@@ -117,8 +117,8 @@ public final class DataPackClient {
 		for (Pack pack : packs) {
 			if (!uncopied.contains(pack.getId())) selected.add(pack.getId());
 		}
-		if ((!selected.equals(state.selected()) || !changes.isEmpty() || dropped) && SubPacksPlatform.INSTANCE.canSendToServer(DataPackPayloads.Apply.PACKET_TYPE)) {
-			SubPacksPlatform.INSTANCE.sendToServer(new DataPackPayloads.Apply(state.revision(), selected, changes));
+		if ((!selected.equals(state.selected()) || !changes.isEmpty() || dropped) && SubPacksPlatform.canSendToServer(DataPackPayloads.Apply.PACKET_TYPE)) {
+			SubPacksPlatform.sendToServer(new DataPackPayloads.Apply(state.revision(), selected, changes));
 		}
 	}
 

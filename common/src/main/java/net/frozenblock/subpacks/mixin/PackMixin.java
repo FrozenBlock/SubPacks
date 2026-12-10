@@ -28,7 +28,7 @@ import net.frozenblock.subpacks.impl.PackFolders;
 import net.frozenblock.subpacks.impl.PackFormats;
 import net.frozenblock.subpacks.impl.SubPackSettings;
 import net.frozenblock.subpacks.impl.SubPackTracking;
-import net.frozenblock.subpacks.impl.SubPacksPlatform;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.frozenblock.subpacks.impl.data.DataContext;
 import net.frozenblock.subpacks.impl.data.KnownPackHiding;
 import net.minecraft.server.packs.OverlayedPackResources;
@@ -101,7 +101,7 @@ public class PackMixin implements DataContext.Stamped, PackFolders {
 	) {
 		if (type == PackType.SERVER_DATA) {
 			DataContext.read(location.id(), opened);
-		} else if (SubPacksPlatform.INSTANCE.isClient()) {
+		} else if (SubPacksPlatform.isClient()) {
 			SubPackSettings.declare(location.id(), resources, opened);
 			PackFormats.check(location.id(), opened);
 		}
@@ -118,7 +118,7 @@ public class PackMixin implements DataContext.Stamped, PackFolders {
 	private Pack.Metadata subpacks$mountSubpacks(Pack.Metadata metadata) {
 		final Pack pack = Pack.class.cast(this);
 		if (this.subpacks$context != null) return this.subpacks$context.withSubpacks(pack, metadata);
-		return SubPacksPlatform.INSTANCE.isClient() ? SubPackTracking.withSubpacks(pack, metadata) : metadata;
+		return SubPacksPlatform.isClient() ? SubPackTracking.withSubpacks(pack, metadata) : metadata;
 	}
 
 	// Clients load known packs from their own copy, which lacks the server's subpacks.

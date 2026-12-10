@@ -29,20 +29,20 @@ Settings for resource and data packs: toggles, choices and sliders that switch f
 [[ dependencies.subpacks ]]
     modId="neoforge"
     type="required"
-    versionRange="${neoforge_version_range}"
+    versionRange="[${minecraft_version},)"
     ordering="NONE"
     side="BOTH"
 
 [[ dependencies.subpacks ]]
     modId="minecraft"
     type="required"
-    versionRange="${minecraft_version_range}"
+    versionRange="[${minecraft_version},)"
     ordering="NONE"
     side="BOTH"
 
 [[ dependencies.subpacks ]]
     modId="sodium"
     type="optional"
-    versionRange="${sodium_version_range}"
+    versionRange="[${sodium_version},)"
     ordering="NONE"
     side="CLIENT"

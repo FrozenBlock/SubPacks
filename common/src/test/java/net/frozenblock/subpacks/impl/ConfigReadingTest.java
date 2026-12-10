@@ -26,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import org.junit.jupiter.api.Test;
 
 final class ConfigReadingTest {

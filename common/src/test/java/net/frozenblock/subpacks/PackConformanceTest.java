@@ -38,6 +38,7 @@ import net.frozenblock.subpacks.api.SubPackTestType;
 import net.frozenblock.subpacks.impl.Conditions;
 import net.frozenblock.subpacks.impl.DeclaredPack;
 import net.frozenblock.subpacks.impl.SubPackTests;
+import net.frozenblock.subpacks.platform.platform.SubPacksPlatformImpl;
 import net.minecraft.resources.Identifier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -116,7 +117,7 @@ final class PackConformanceTest {
 				if (type == null) return false;
 
 				final Identifier id = test.type();
-				final String name = id.getNamespace().equals(SubPacks.MOD_ID) ? id.getPath() : id.toString();
+				final String name = id.getNamespace().equals(SubPacksConstants.MOD_ID) ? id.getPath() : id.toString();
 				final String key = name + " " + test.target();
 				return Conditions.answer(test, type, member -> answers.get(member.isEmpty() ? key : key + " " + member));
 			}
@@ -134,6 +135,6 @@ final class PackConformanceTest {
 	}
 
 	private static Identifier type(String path) {
-		return Identifier.fromNamespaceAndPath(ConformancePlatform.NAMESPACE, path);
+		return Identifier.fromNamespaceAndPath(SubPacksPlatformImpl.NAMESPACE, path);
 	}
 }

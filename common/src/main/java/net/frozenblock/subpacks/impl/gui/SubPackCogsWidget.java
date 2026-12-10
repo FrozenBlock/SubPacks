@@ -17,7 +17,7 @@
 
 package net.frozenblock.subpacks.impl.gui;
 
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.impl.DeclaredPack;
 import net.frozenblock.subpacks.mixin.ui.TransferableSelectionListAccessor;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
@@ -36,10 +36,10 @@ import org.jetbrains.annotations.Nullable;
 
 @ClientOnly
 public final class SubPackCogsWidget extends AbstractWidget {
-	private static final Identifier SPRITE = SubPacks.id("pack/settings");
-	private static final Identifier SPRITE_SELECTED = SubPacks.id("pack/settings_selected");
-	private static final Identifier SPRITE_WARNING = SubPacks.id("pack/settings_warning");
-	private static final Identifier SPRITE_WARNING_SELECTED = SubPacks.id("pack/settings_warning_selected");
+	private static final Identifier SPRITE = SubPacksConstants.id("pack/settings");
+	private static final Identifier SPRITE_SELECTED = SubPacksConstants.id("pack/settings_selected");
+	private static final Identifier SPRITE_WARNING = SubPacksConstants.id("pack/settings_warning");
+	private static final Identifier SPRITE_WARNING_SELECTED = SubPacksConstants.id("pack/settings_warning_selected");
 	private static final Identifier MENU_BACKGROUND = Identifier.withDefaultNamespace("textures/gui/menu_list_background.png");
 	private static final Identifier INWORLD_BACKGROUND = Identifier.withDefaultNamespace("textures/gui/inworld_menu_list_background.png");
 	private static final int SPRITE_SIZE = 18;

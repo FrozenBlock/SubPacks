@@ -20,7 +20,7 @@ package net.frozenblock.subpacks.neoforge.mixin;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.frozenblock.subpacks.impl.PackFormats;
 import net.frozenblock.subpacks.impl.SubPackSettings;
-import net.frozenblock.subpacks.impl.SubPacksPlatform;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.frozenblock.subpacks.impl.data.DataContext;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackMetadataResources;
@@ -46,11 +46,11 @@ public class ResourcePackLoaderMixin {
 	private static void subpacks$readDeclaredSettings(
 		PackType type, PackLocationInfo location, Pack.ResourcesSupplier resources,
 		CallbackInfoReturnable<Pack.Metadata> info,
-		@Local PackMetadataResources primaryResources
+		@Local(name = "primaryResources") PackMetadataResources primaryResources
 	) {
 		if (type == PackType.SERVER_DATA) {
 			DataContext.read(location.id(), primaryResources);
-		} else if (SubPacksPlatform.INSTANCE.isClient()) {
+		} else if (SubPacksPlatform.isClient()) {
 			SubPackSettings.declare(location.id(), resources, primaryResources);
 			PackFormats.check(location.id(), primaryResources);
 		}

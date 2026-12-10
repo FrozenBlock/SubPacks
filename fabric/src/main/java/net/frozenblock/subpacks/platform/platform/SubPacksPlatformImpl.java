@@ -15,70 +15,69 @@
  * along with this program; if not, see <https://github.com/FrozenBlock/Licenses>.
  */
 
-package net.frozenblock.subpacks.fabric;
+package net.frozenblock.subpacks.platform.platform;
 
 import java.nio.file.Path;
 import java.util.List;
+import lombok.experimental.UtilityClass;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.impl.resource.pack.FabricPack;
 import net.fabricmc.loader.api.FabricLoader;
 import net.frozenblock.subpacks.api.SubPackTestProvider;
-import net.frozenblock.subpacks.impl.SubPacksPlatform;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.repository.Pack;
+import org.jetbrains.annotations.ApiStatus;
 
-public final class SubPacksFabricPlatform implements SubPacksPlatform {
+@ApiStatus.Internal
+@UtilityClass
+public final class SubPacksPlatformImpl {
 
-	@Override
-	public Path configDir() {
+	public static Path configDir() {
 		return FabricLoader.getInstance().getConfigDir();
 	}
 
-	@Override
-	public boolean isModLoaded(String modId) {
+	public static boolean isModLoaded(String modId) {
 		return FabricLoader.getInstance().isModLoaded(modId);
 	}
 
-	@Override
-	public boolean isClient() {
+	public static boolean isClient() {
 		return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT;
 	}
 
-	@Override
-	public boolean isHidden(Pack pack) {
-		return pack instanceof FabricPack fabric && fabric.fabric$isHidden();
+	public static Pack.Metadata withOverlays(Pack.Metadata metadata, List<String> overlays) {
+		return new Pack.Metadata(metadata.description(), metadata.compatibility(), metadata.requestedFeatures(), overlays);
 	}
 
-	@Override
-	public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
+	public static boolean isHidden(Pack pack) {
+		return pack instanceof FabricPack fabricPack && fabricPack.fabric$isHidden();
+	}
+
+	public static boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
 		return ServerPlayNetworking.canSend(player, type);
 	}
 
-	@Override
-	public void send(ServerPlayer player, CustomPacketPayload payload) {
+	public static void send(ServerPlayer player, CustomPacketPayload payload) {
 		ServerPlayNetworking.send(player, payload);
 	}
 
 	@ClientOnly
-	@Override
-	public boolean canSendToServer(CustomPacketPayload.Type<?> type) {
+	public static boolean canSendToServer(CustomPacketPayload.Type<?> type) {
 		return ClientPlayNetworking.canSend(type);
 	}
 
 	@ClientOnly
-	@Override
-	public void sendToServer(CustomPacketPayload payload) {
+	public static void sendToServer(CustomPacketPayload payload) {
 		ClientPlayNetworking.send(payload);
 	}
 
-	@Override
-	public List<TestProvider> testProviders() {
-		return FabricLoader.getInstance().getEntrypointContainers(TEST_TYPES, SubPackTestProvider.class).stream()
-			.map(container -> new TestProvider(container.getProvider().getMetadata().getId(), container::getEntrypoint))
+	public static List<SubPacksPlatform.TestProvider> testProviders() {
+		return FabricLoader.getInstance().getEntrypointContainers(SubPacksPlatform.TEST_TYPES, SubPackTestProvider.class).stream()
+			.map(container -> new SubPacksPlatform.TestProvider(container.getProvider().getMetadata().getId(), container::getEntrypoint))
 			.toList();
 	}
 }

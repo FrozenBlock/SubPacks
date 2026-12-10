@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.impl.ConfigText;
 import net.frozenblock.subpacks.impl.SubPackTests;
 import net.minecraft.resources.Identifier;
@@ -202,7 +202,7 @@ public sealed interface SubPackCondition {
 		private static final List<String> KEYS = List.of("type", "target", "operator", "value");
 
 		static String name(Identifier type) {
-			return type.getNamespace().equals(SubPacks.MOD_ID) ? type.getPath() : type.toString();
+			return type.getNamespace().equals(SubPacksConstants.MOD_ID) ? type.getPath() : type.toString();
 		}
 
 		static DataResult<List<String>> numericShape(Operator operator, List<String> values) {
@@ -261,7 +261,7 @@ public sealed interface SubPackCondition {
 		}
 
 		private DataResult<SubPackCondition> test(String typeName, String target, Operator operator, List<String> values) {
-			final Identifier type = typeName.indexOf(':') < 0 ? Identifier.tryBuild(SubPacks.MOD_ID, typeName) : Identifier.tryParse(typeName);
+			final Identifier type = typeName.indexOf(':') < 0 ? Identifier.tryBuild(SubPacksConstants.MOD_ID, typeName) : Identifier.tryParse(typeName);
 			if (type == null) return DataResult.error(() -> "'" + typeName + "' is not a condition type");
 
 			if (type.equals(SubPackTests.SETTING)) {
@@ -271,7 +271,7 @@ public sealed interface SubPackCondition {
 			final Test test = new Test(type, target, operator, values);
 			final SubPackTestType registered = SubPackTests.get(type);
 			if (registered != null) return test.check(registered).map(SubPackCondition.class::cast);
-			if (type.getNamespace().equals(SubPacks.MOD_ID) || type.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)) {
+			if (type.getNamespace().equals(SubPacksConstants.MOD_ID) || type.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)) {
 				return DataResult.error(() -> "unknown condition type '" + typeName + "', expected one of " + SubPackTests.builtIns()
 					+ " or a mod's own, such as mymod:weather");
 			}

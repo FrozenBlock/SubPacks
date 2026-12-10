@@ -25,7 +25,8 @@ import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.util.GsonHelper;
 import org.slf4j.Logger;
@@ -40,7 +41,7 @@ public final class SubPacksConfig {
 	private static final String MOD_LIST = "mod_list_screen";
 	private static final String DATA_PACKS = "world_options_data_packs";
 	private static final Values DEFAULTS = new Values(true, true, true, true, true);
-	private static final Values VALUES = load(SubPacksPlatform.INSTANCE.configDir().resolve(SubPacks.MOD_ID + ".json"));
+	private static final Values VALUES = load(SubPacksPlatform.configDir().resolve(SubPacksConstants.MOD_ID + ".json"));
 
 	public static boolean cogs() {
 		return VALUES.cogs();

@@ -21,7 +21,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.api.SubPackDeclaration;
 import net.frozenblock.subpacks.impl.DeclaredPack;
 import net.minecraft.nbt.ByteTag;
@@ -57,16 +57,16 @@ public final class DataPackStorage {
 
 		// Clear the storage of packs no longer enabled.
 		for (Identifier id : server.getCommandStorage().keys().toList()) {
-			if (id.getNamespace().equals(SubPacks.MOD_ID) && !written.contains(id)) server.getCommandStorage().set(id, new CompoundTag());
+			if (id.getNamespace().equals(SubPacksConstants.MOD_ID) && !written.contains(id)) server.getCommandStorage().set(id, new CompoundTag());
 		}
 	}
 
 	public static Identifier id(String packId, SubPackDeclaration declaration) {
-		if (declaration.id().isPresent()) return SubPacks.id(declaration.id().get());
+		if (declaration.id().isPresent()) return SubPacksConstants.id(declaration.id().get());
 
 		final StringBuilder path = new StringBuilder(packId.length());
 		for (char character : packId.toLowerCase(Locale.ROOT).toCharArray()) path.append(Identifier.validPathChar(character) ? character : '_');
-		return SubPacks.id(path.toString());
+		return SubPacksConstants.id(path.toString());
 	}
 
 	private static Tag tag(SubPackDeclaration.Setting setting, String value) {

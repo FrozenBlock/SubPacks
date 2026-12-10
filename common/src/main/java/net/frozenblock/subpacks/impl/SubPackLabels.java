@@ -32,7 +32,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.api.SubPackDeclaration;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.client.Minecraft;
@@ -90,7 +90,7 @@ public final class SubPackLabels {
 			final IoSupplier<InputStream> supplier = resources.getRootResource("pack.png");
 			if (supplier == null) return DEFAULT_ICON;
 
-			final Identifier location = SubPacks.id("pack/" + SubPackStore.sanitize(pack.getId()));
+			final Identifier location = SubPacksConstants.id("pack/" + SubPackStore.sanitize(pack.getId()));
 			try (InputStream stream = supplier.get(); NativeImage image = NativeImage.read(stream)) {
 				final TextureResources texture = TextureResources.from2dImage(location::toString, image);
 				Minecraft.getInstance().getTextureManager().registerProvider(location, new ExternalTextureProvider(texture));

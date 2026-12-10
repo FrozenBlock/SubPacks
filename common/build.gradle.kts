@@ -9,13 +9,14 @@ checkstyle {
     toolVersion = "10.20.2"
 }
 
-val mod_id: String by project
 val sodium_version: String by project
 val junit_version: String by project
 
 dependencies {
+    // Sodium
     compileOnly("net.caffeinemc:sodium-fabric:$sodium_version")
 
+    // JUnit
     testImplementation(platform("org.junit:junit-bom:$junit_version"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -60,8 +61,4 @@ configurations {
         isCanBeResolved = false
         isCanBeConsumed = true
     }
-}
-
-upload.maven {
-    name.set("$mod_id-common")
 }

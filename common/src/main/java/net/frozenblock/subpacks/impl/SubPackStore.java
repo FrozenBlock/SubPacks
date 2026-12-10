@@ -34,10 +34,11 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.api.SubPackDeclaration.Setting;
 import net.frozenblock.subpacks.mixin.FileResourcesSupplierAccessor;
 import net.frozenblock.subpacks.mixin.PathResourcesSupplierAccessor;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.minecraft.server.packs.FilePackResources;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
@@ -124,7 +125,7 @@ public final class SubPackStore {
 			return sibling(((PathResourcesSupplierAccessor) path).subpacks$getContent(), false);
 		}
 
-		return SubPacksPlatform.INSTANCE.configDir().resolve(SubPacks.MOD_ID).resolve(sanitize(storageKey(packId)) + EXTENSION);
+		return SubPacksPlatform.configDir().resolve(SubPacksConstants.MOD_ID).resolve(sanitize(storageKey(packId)) + EXTENSION);
 	}
 
 	static String storageKey(String packId) {

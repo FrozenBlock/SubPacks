@@ -15,14 +15,15 @@
  * along with this program; if not, see <https://github.com/FrozenBlock/Licenses>.
  */
 
-package net.frozenblock.subpacks.neoforge;
+package net.frozenblock.subpacks.platform.platform;
 
 import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.experimental.UtilityClass;
 import net.frozenblock.subpacks.api.SubPackTestProvider;
-import net.frozenblock.subpacks.impl.SubPacksPlatform;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -35,66 +36,58 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforgespi.language.IModInfo;
+import org.jetbrains.annotations.ApiStatus;
 
-public final class SubPacksNeoForgePlatform implements SubPacksPlatform {
+@ApiStatus.Internal
+@UtilityClass
+public final class SubPacksPlatformImpl {
 
-	@Override
-	public Path configDir() {
+	public static Path configDir() {
 		return FMLPaths.CONFIGDIR.get();
 	}
 
-	@Override
-	public boolean isModLoaded(String modId) {
+	public static boolean isModLoaded(String modId) {
 		return ModList.get().isLoaded(modId);
 	}
 
-	@Override
-	public boolean isClient() {
+	public static boolean isClient() {
 		return FMLEnvironment.getDist().isClient();
 	}
 
-	@Override
-	public boolean isHidden(Pack pack) {
+	public static boolean isHidden(Pack pack) {
 		return pack.isHidden();
 	}
 
-	@Override
-	public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
+	public static boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
 		return player.connection.hasChannel(type);
 	}
 
-	@Override
-	public void send(ServerPlayer player, CustomPacketPayload payload) {
+	public static void send(ServerPlayer player, CustomPacketPayload payload) {
 		PacketDistributor.sendToPlayer(player, payload);
 	}
 
 	@ClientOnly
-	@Override
-	public boolean canSendToServer(CustomPacketPayload.Type<?> type) {
+	public static boolean canSendToServer(CustomPacketPayload.Type<?> type) {
 		final ClientPacketListener connection = Minecraft.getInstance().getConnection();
 		return connection != null && connection.hasChannel(type);
 	}
 
 	@ClientOnly
-	@Override
-	public void sendToServer(CustomPacketPayload payload) {
+	public static void sendToServer(CustomPacketPayload payload) {
 		ClientPacketDistributor.sendToServer(payload);
 	}
 
-	// NeoForge keeps whether a pack is hidden in its metadata too.
-	@Override
-	public Pack.Metadata withOverlays(Pack.Metadata metadata, List<String> overlays) {
+	public static Pack.Metadata withOverlays(Pack.Metadata metadata, List<String> overlays) {
 		return new Pack.Metadata(metadata.description(), metadata.compatibility(), metadata.requestedFeatures(), overlays, metadata.isHidden());
 	}
 
 	// NeoForge has no entrypoints, so mods name their providers in [modproperties.<modid>].
-	@Override
-	public List<TestProvider> testProviders() {
-		final List<TestProvider> providers = new ArrayList<>();
+	public static List<SubPacksPlatform.TestProvider> testProviders() {
+		final List<SubPacksPlatform.TestProvider> providers = new ArrayList<>();
 		for (IModInfo mod : ModList.get().getMods()) {
-			final Object property = mod.getModProperties().get(TEST_TYPES);
+			final Object property = mod.getModProperties().get(SubPacksPlatform.TEST_TYPES);
 			final List<?> classes = property instanceof List<?> list ? list : property == null ? List.of() : List.of(property);
-			for (Object name : classes) providers.add(new TestProvider(mod.getModId(), () -> create(String.valueOf(name))));
+			for (Object name : classes) providers.add(new SubPacksPlatform.TestProvider(mod.getModId(), () -> create(String.valueOf(name))));
 		}
 		return providers;
 	}

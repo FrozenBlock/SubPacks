@@ -36,6 +36,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
@@ -53,7 +55,7 @@ public final class ModSettings {
 	private static final long SETTLE = 2_000L;
 	private static volatile long configModified = Long.MIN_VALUE;
 	private static volatile long configChecked;
-	private static final @Nullable Options OPTIONS = SubPacksPlatform.INSTANCE.isClient() ? new GameOptions() : null;
+	private static final @Nullable Options OPTIONS = SubPacksPlatform.isClient() ? new GameOptions() : null;
 
 	public static void register(String modId, String setting, Supplier<?> value) {
 		REGISTERED.put(new Key(modId, setting), value);
@@ -61,7 +63,7 @@ public final class ModSettings {
 
 	public static @Nullable String value(String modId, String setting) {
 		if (modId.equals(MINECRAFT)) return OPTIONS == null ? null : OPTIONS.read(setting);
-		if (!MOD_ID.matcher(modId).matches() || !SubPacksPlatform.INSTANCE.isModLoaded(modId)) return null;
+		if (!MOD_ID.matcher(modId).matches() || !SubPacksPlatform.isModLoaded(modId)) return null;
 
 		final Supplier<?> registered = REGISTERED.get(new Key(modId, setting));
 		if (registered != null) {
@@ -95,7 +97,7 @@ public final class ModSettings {
 	}
 
 	public static @Nullable Path configPath(String file) {
-		final Path root = SubPacksPlatform.INSTANCE.configDir().toAbsolutePath().normalize();
+		final Path root = SubPacksPlatform.configDir().toAbsolutePath().normalize();
 		final Path path;
 		try {
 			path = root.resolve(file).normalize();
@@ -109,7 +111,7 @@ public final class ModSettings {
 		if (OPTIONS != null) OPTIONS.refresh();
 
 		final long checked = System.currentTimeMillis();
-		final long modified = modified(SubPacksPlatform.INSTANCE.configDir());
+		final long modified = modified(SubPacksPlatform.configDir());
 		final boolean settled = modified == configModified && !settling(modified, configChecked);
 		configModified = modified;
 		configChecked = checked;
@@ -122,7 +124,7 @@ public final class ModSettings {
 
 	private static Candidates candidates(String modId) {
 		final long checked = System.currentTimeMillis();
-		final Path root = SubPacksPlatform.INSTANCE.configDir();
+		final Path root = SubPacksPlatform.configDir();
 		final List<Path> named = new ArrayList<>();
 		final List<Path> prefixed = new ArrayList<>();
 		final List<Path> nested = new ArrayList<>();

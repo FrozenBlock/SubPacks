@@ -17,7 +17,7 @@
 
 package net.frozenblock.subpacks.neoforge;
 
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.impl.data.DataPackPayloads;
 import net.frozenblock.subpacks.impl.data.DataPackServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +26,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 // Optional, so clients and servers without SubPacks can still connect.
-@Mod(SubPacks.MOD_ID)
+@Mod(SubPacksConstants.MOD_ID)
 public final class SubPacksNeoForge {
 
 	public SubPacksNeoForge(IEventBus bus) {

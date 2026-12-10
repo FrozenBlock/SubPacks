@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import net.frozenblock.subpacks.impl.gui.SubPackSettingsScreen;
 import net.frozenblock.subpacks.impl.sodium.SubPacksSodiumConfig;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -35,7 +36,7 @@ import org.slf4j.Logger;
 @ClientOnly
 public final class SubPackReload {
 	private static final Logger LOGGER = LogUtils.getLogger();
-	public static final boolean SODIUM = SubPacksPlatform.INSTANCE.isModLoaded("sodium");
+	public static final boolean SODIUM = SubPacksPlatform.isModLoaded("sodium");
 	private static final String SODIUM_SCREEN = "net.caffeinemc.mods.sodium.client.gui.VideoSettingsScreen";
 	private static final int POLL_TICKS = 20;
 	private static final ReloadPacing PACING = new ReloadPacing();

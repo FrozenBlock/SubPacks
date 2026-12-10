@@ -32,6 +32,7 @@ import java.util.stream.Collectors;
 import net.frozenblock.subpacks.api.SubPackCondition;
 import net.frozenblock.subpacks.api.SubPackDeclaration;
 import net.frozenblock.subpacks.api.SubPackTestType;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.repository.Pack;
@@ -89,7 +90,7 @@ public final class SubPackTracking {
 		}
 		if (mounted.isEmpty()) return metadata;
 
-		return SubPacksPlatform.INSTANCE.withOverlays(metadata, List.copyOf(overlays));
+		return SubPacksPlatform.withOverlays(metadata, List.copyOf(overlays));
 	}
 
 	// Mods' data packs share their resource pack's id; only the client's own packs mount.

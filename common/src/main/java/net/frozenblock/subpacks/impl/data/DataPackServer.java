@@ -29,7 +29,7 @@ import java.util.concurrent.CompletableFuture;
 import net.frozenblock.subpacks.api.SubPackDeclaration;
 import net.frozenblock.subpacks.impl.DeclaredPack;
 import net.frozenblock.subpacks.impl.PackNames;
-import net.frozenblock.subpacks.impl.SubPacksPlatform;
+import net.frozenblock.subpacks.platform.SubPacksPlatform;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -60,7 +60,7 @@ public final class DataPackServer {
 
 		// Looks for packs added since, as /reload does, so the screen offers them.
 		context.repository().reload();
-		SubPacksPlatform.INSTANCE.send(player, state(player.level().getServer(), context, player.clientInformation().language()));
+		SubPacksPlatform.send(player, state(player.level().getServer(), context, player.clientInformation().language()));
 	}
 
 	public static void apply(ServerPlayer player, DataPackPayloads.Apply apply) {
@@ -171,7 +171,7 @@ public final class DataPackServer {
 				pack.getTitle(),
 				pack.getPackSource().decorate(pack.getDescription()),
 				pack.getCompatibility().ordinal(),
-				locked(pack) && context.repository().getSelectedPacks().contains(pack) || SubPacksPlatform.INSTANCE.isHidden(pack),
+				locked(pack) && context.repository().getSelectedPacks().contains(pack) || SubPacksPlatform.isHidden(pack),
 				pack.isFixedPosition(),
 				pack.getDefaultPosition().ordinal()
 			));
@@ -229,7 +229,7 @@ public final class DataPackServer {
 	}
 
 	private static boolean visible(Pack pack, FeatureFlagSet enabled) {
-		return !SubPacksPlatform.INSTANCE.isHidden(pack) && pack.getRequestedFeatures().isSubsetOf(enabled);
+		return !SubPacksPlatform.isHidden(pack) && pack.getRequestedFeatures().isSubsetOf(enabled);
 	}
 
 	private static boolean locked(Pack pack) {
@@ -249,7 +249,7 @@ public final class DataPackServer {
 	private static List<String> visibleSelection(PackRepository repository) {
 		final List<String> ids = new ArrayList<>();
 		for (Pack pack : repository.getSelectedPacks()) {
-			if (!SubPacksPlatform.INSTANCE.isHidden(pack)) ids.add(pack.getId());
+			if (!SubPacksPlatform.isHidden(pack)) ids.add(pack.getId());
 		}
 		return ids;
 	}
@@ -265,7 +265,7 @@ public final class DataPackServer {
 
 		int locked = 0;
 		for (Pack pack : repository.getSelectedPacks()) {
-			if (!SubPacksPlatform.INSTANCE.isHidden(pack) && locked(pack) && !selection.contains(pack.getId())) selection.add(locked++, pack.getId());
+			if (!SubPacksPlatform.isHidden(pack) && locked(pack) && !selection.contains(pack.getId())) selection.add(locked++, pack.getId());
 		}
 		return selection;
 	}

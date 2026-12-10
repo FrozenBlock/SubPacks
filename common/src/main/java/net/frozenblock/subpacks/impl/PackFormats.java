@@ -27,7 +27,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.api.SubPackDeclaration;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -42,7 +42,7 @@ public final class PackFormats {
 	private static final Map<String, Mismatch> MISMATCHES = new ConcurrentHashMap<>();
 
 	static {
-		register(SubPacks.MOD_ID, SubPackDeclaration.FORMAT, Component.literal("SubPacks"));
+		register(SubPacksConstants.MOD_ID, SubPackDeclaration.FORMAT, Component.literal("SubPacks"));
 	}
 
 	public static void register(String section, int format, Component name) {

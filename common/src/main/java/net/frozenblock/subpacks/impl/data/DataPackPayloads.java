@@ -21,7 +21,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.frozenblock.subpacks.SubPacks;
+import net.frozenblock.subpacks.SubPacksConstants;
 import net.frozenblock.subpacks.api.SubPackCondition;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -41,7 +41,7 @@ public final class DataPackPayloads {
 
 	public record Request() implements CustomPacketPayload {
 		public static final Request INSTANCE = new Request();
-		public static final Type<Request> PACKET_TYPE = new Type<>(SubPacks.id("data_packs_request"));
+		public static final Type<Request> PACKET_TYPE = new Type<>(SubPacksConstants.id("data_packs_request"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Request> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
 		@Override
@@ -51,7 +51,7 @@ public final class DataPackPayloads {
 	}
 
 	public record State(long revision, List<Entry> packs, List<String> selected, List<Module> modules) implements CustomPacketPayload {
-		public static final Type<State> PACKET_TYPE = new Type<>(SubPacks.id("data_packs"));
+		public static final Type<State> PACKET_TYPE = new Type<>(SubPacksConstants.id("data_packs"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, State> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.VAR_LONG, State::revision,
 			Entry.STREAM_CODEC.apply(ByteBufCodecs.list()), State::packs,
@@ -103,7 +103,7 @@ public final class DataPackPayloads {
 	}
 
 	public record Apply(long revision, List<String> selected, Map<String, Map<String, String>> changes) implements CustomPacketPayload {
-		public static final Type<Apply> PACKET_TYPE = new Type<>(SubPacks.id("data_packs_apply"));
+		public static final Type<Apply> PACKET_TYPE = new Type<>(SubPacksConstants.id("data_packs_apply"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Apply> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.VAR_LONG, Apply::revision,
 			IDS, Apply::selected,
