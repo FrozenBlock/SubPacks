@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "Settings for resource and data packs: toggles, choices and sliders that switch folders of the pack on and off, and a Data Packs screen in World Options.",
+  "authors": [
+    "FrozenBlock"
+  ],
+  "contact": {
+    "homepage": "${mod_url}",
+    "sources": "${source_url}",
+    "issues": "${issues_url}"
+  },
+  "license": "${mod_license}",
+  "icon": "assets/subpacks/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.frozenblock.subpacks.fabric.SubPacksFabric"
+    ],
+    "client": [
+      "net.frozenblock.subpacks.fabric.SubPacksFabricClient"
+    ],
+    "sodium:config_api_user": [
+      "net.frozenblock.subpacks.impl.sodium.SubPacksSodiumConfig"
+    ],
+    "modmenu": [
+      "net.frozenblock.subpacks.fabric.SubPacksModMenu"
+    ]
+  },
+  "mixins": [
+    "subpacks.mixins.json",
+    "subpacks.ui.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "${fabric_loader_version}",
+    "minecraft": "${minecraft_version}",
+    "fabric-resource-loader-v1": "*",
+    "fabric-networking-api-v1": "*"
+  },
+  "breaks": {
+    "sodium": [
+      "<0.9.1",
+      ">=0.10.0-"
+    ]
+  }
+}

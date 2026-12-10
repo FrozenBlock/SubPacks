@@ -1,0 +1,319 @@
+[
+  {
+    "name": "an unknown section key, as a newer format's would be",
+    "section": { "min_format": 1, "max_format": 1, "setings": [] },
+    "error": "unknown keys [setings]"
+  },
+  { "name": "a pack id with capitals", "section": { "min_format": 1, "max_format": 1, "id": "Leafy" }, "error": "not a valid pack id" },
+
+  { "name": "a setting without its id", "section": { "min_format": 1, "max_format": 1, "settings": [{ "type": "button" }] }, "error": "needs its 'setting' id" },
+  { "name": "a setting id with capitals", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "Fancy", "type": "button" }] }, "error": "not a valid id" },
+  { "name": "a setting without a type", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a" }] }, "error": "needs a 'type'" },
+  { "name": "an unknown setting type", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "toggle" }] }, "error": "unknown setting type 'toggle'" },
+  {
+    "name": "a misspelled slider type is reported as the type",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "Slider", "steps": 3, "range": { "min": 0, "max": 2 }, "default": 1 }] },
+    "error": "unknown setting type 'Slider'"
+  },
+  { "name": "an unknown setting key", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "tooltp": "x" }] }, "error": "unknown keys [tooltp]" },
+  { "name": "slider keys on a button", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "steps": 3 }] }, "error": "unknown keys [steps]" },
+  { "name": "a button with one value", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "values": { "x": {} } }] }, "error": "at least two values" },
+  {
+    "name": "a button with nine values",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [{ "setting": "a", "type": "button", "values": { "a": {}, "b": {}, "c": {}, "d": {}, "e": {}, "f": {}, "g": {}, "h": {}, "i": {} } }]
+    },
+    "error": "at most 8"
+  },
+  {
+    "name": "a default that is not one of the values",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "values": { "x": {}, "y": {} }, "default": "z" }] },
+    "error": "the default 'z' is not one of"
+  },
+  { "name": "a value id with capitals", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "values": { "Low": {}, "high": {} } }] }, "error": "not a valid id" },
+  {
+    "name": "an unknown key in a value's label",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "values": { "x": { "nam": "x" }, "y": {} } }] },
+    "error": "unknown keys [nam]"
+  },
+  {
+    "name": "a slider with one step",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "slider", "steps": 1, "range": { "min": 0, "max": 1 }, "default": 0 }] },
+    "error": "between 2 and 128"
+  },
+  {
+    "name": "a slider with too many steps",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "slider", "steps": 129, "range": { "min": 0, "max": 128 }, "default": 0 }] },
+    "error": "between 2 and 128"
+  },
+  {
+    "name": "a slider whose range is empty",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "slider", "steps": 3, "range": { "min": 3, "max": 3 }, "default": 3 }] },
+    "error": "max is above its min"
+  },
+  {
+    "name": "a slider default between steps",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "slider", "steps": 5, "range": { "min": 0, "max": 4 }, "default": 2.5 }] },
+    "error": "is not one of the steps"
+  },
+  {
+    "name": "slider steps too close to tell apart",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "slider", "steps": 20, "range": { "min": 0, "max": 0.01 }, "default": 0 }] },
+    "error": "at least 0.001 apart"
+  },
+  {
+    "name": "an unknown key in a slider's range",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "slider", "steps": 3, "range": { "min": 0, "max": 2, "step": 1 }, "default": 0 }] },
+    "error": "unknown keys [step]"
+  },
+  {
+    "name": "a slider label for a number that is not a step",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "slider", "steps": 5, "range": { "min": 0, "max": 4 }, "values": { "7": {} }, "default": 0 }] },
+    "error": "not one of its steps"
+  },
+  {
+    "name": "a setting declared twice",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button" }, { "setting": "a", "type": "button" }] },
+    "error": "declared twice"
+  },
+
+  {
+    "name": "a condition on a setting that does not exist",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "setting", "target": "b" } }] },
+    "error": "not a setting declared before it"
+  },
+  {
+    "name": "a condition on a setting declared later",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [{ "setting": "a", "type": "button", "condition": { "type": "setting", "target": "b" } }, { "setting": "b", "type": "button" }]
+    },
+    "error": "not a setting declared before it"
+  },
+  {
+    "name": "comparing with a value the setting does not take",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "style", "type": "button", "values": { "round": {}, "square": {} } },
+        { "setting": "a", "type": "button", "condition": { "type": "setting", "target": "style", "value": "oval" } }
+      ]
+    },
+    "error": "which is not one of its values"
+  },
+  {
+    "name": "comparing a slider with a number that is not a step",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "level", "type": "slider", "steps": 5, "range": { "min": 0, "max": 4 }, "default": 2 },
+        { "setting": "a", "type": "button", "condition": { "type": "setting", "target": "level", "value": 7 } }
+      ]
+    },
+    "error": "which is not one of its values"
+  },
+  {
+    "name": "a number operator on a setting whose values are not numbers",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "style", "type": "button", "values": { "round": {}, "square": {} } },
+        { "setting": "a", "type": "button", "condition": { "type": "setting", "target": "style", "operator": ">", "value": 1 } }
+      ]
+    },
+    "error": "as a number"
+  },
+  {
+    "name": "a number operator with text",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "level", "type": "slider", "steps": 5, "range": { "min": 0, "max": 4 }, "default": 2 },
+        { "setting": "a", "type": "button", "condition": { "type": "setting", "target": "level", "operator": ">", "value": "high" } }
+      ]
+    },
+    "error": "compares with one number"
+  },
+  {
+    "name": "a number operator with a list",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "setting", "target": "othermod:x", "operator": ">", "value": [1, 2] } }] },
+    "error": "compares with one number"
+  },
+  {
+    "name": "an unknown operator",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "setting", "target": "othermod:x", "operator": "~=", "value": 1 } }] },
+    "error": "unknown operator '~='"
+  },
+  {
+    "name": "an unknown condition key",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "setting", "taget": "x" } }] },
+    "error": "unknown keys [taget]"
+  },
+  { "name": "a condition without a type", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "target": "x" } }] }, "error": "needs a 'type'" },
+  { "name": "a condition without a target", "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "mod" } }] }, "error": "needs the 'target'" },
+  {
+    "name": "two groups in one object",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "any_of": [], "none_of": [] } }] },
+    "error": "unknown keys [none_of]"
+  },
+  {
+    "name": "a group with an operator",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "any_of": [], "operator": "!=" } }] },
+    "error": "unknown keys [operator]"
+  },
+  {
+    "name": "an empty value list",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "mod", "target": "sodium", "value": [] } }] },
+    "error": "at least one value"
+  },
+  {
+    "name": "a misspelled built-in type",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "regsitry", "target": "minecraft:block", "value": "minecraft:stone" } }] },
+    "error": "unknown condition type 'regsitry'"
+  },
+  {
+    "name": "a type in the minecraft namespace",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "minecraft:mod", "target": "sodium" } }] },
+    "error": "unknown condition type 'minecraft:mod'"
+  },
+  {
+    "name": "a type that is not an id",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "Bad Type", "target": "x" } }] },
+    "error": "is not a condition type"
+  },
+  {
+    "name": "a setting target that is not an id",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "setting", "target": "Bad Setting" } }] },
+    "error": "is not a setting id"
+  },
+  {
+    "name": "a namespace with spaces that is not a pack file",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "setting", "target": "other mod:x" } }] },
+    "error": "is not a namespace and a setting"
+  },
+  {
+    "name": "a number operator on a mod test",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "mod", "target": "sodium", "operator": ">", "value": 1 } }] },
+    "error": "compares with == or !="
+  },
+  {
+    "name": "a mod test whose value is not true or false",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "mod", "target": "sodium", "value": "yes" } }] },
+    "error": "true or false"
+  },
+  {
+    "name": "a mod test on something that is not a mod id",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "mod", "target": "Sodium Mod" } }] },
+    "error": "not a mod id"
+  },
+  {
+    "name": "a registry test without entries",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "registry", "target": "minecraft:block" } }] },
+    "error": "names what it looks for"
+  },
+  {
+    "name": "a registry entry that is not an id",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "registry", "target": "minecraft:block", "value": "Not An Id" } }] },
+    "error": "not something a registry test looks for"
+  },
+  {
+    "name": "a registry that is not an id",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "registry", "target": "Not A Registry", "value": "minecraft:stone" } }] },
+    "error": "is not a registry target"
+  },
+  {
+    "name": "a config test without a key",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "config", "target": "sodium-options.json" } }] },
+    "error": "is not a config target"
+  },
+  {
+    "name": "a config file outside the config folder",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "config", "target": "../escape.json:key" } }] },
+    "error": "in the config folder"
+  },
+  {
+    "name": "a value test whose value is a mod test's",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "a", "type": "button", "condition": { "type": "conformance:state", "target": "x", "operator": "<", "value": 2 } }] },
+    "error": "compares with == or !="
+  },
+
+  { "name": "a subpacks entry without its folder", "section": { "min_format": 1, "max_format": 1, "subpacks": [{ "condition": { "type": "mod", "target": "sodium" } }] }, "error": "needs 'subpack'" },
+  { "name": "an unknown subpack key", "section": { "min_format": 1, "max_format": 1, "subpacks": [{ "subpack": "x", "conditon": [] }] }, "error": "unknown keys [conditon]" },
+  {
+    "name": "a condition on a one_of entry",
+    "section": { "min_format": 1, "max_format": 1, "subpacks": [{ "one_of": [{ "subpack": "x" }], "condition": { "type": "mod", "target": "sodium" } }] },
+    "error": "unknown keys [condition]"
+  },
+  { "name": "a folder name with a space", "section": { "min_format": 1, "max_format": 1, "subpacks": [{ "subpack": "my folder" }] }, "error": "is not a folder inside the pack" },
+  {
+    "name": "a folder named by a setting the pack does not declare",
+    "section": { "min_format": 1, "max_format": 1, "subpacks": [{ "subpack": "leaves_%style%" }] },
+    "error": "names the setting 'style'"
+  },
+  {
+    "name": "a folder name with a space outside its reference",
+    "section": { "min_format": 1, "max_format": 1, "settings": [{ "setting": "style", "type": "button" }], "subpacks": [{ "subpack": "a b_%style%" }] },
+    "error": "has characters a folder name cannot"
+  },
+  {
+    "name": "a subpack condition on a setting that does not exist",
+    "section": { "min_format": 1, "max_format": 1, "subpacks": [{ "subpack": "x", "condition": { "type": "setting", "target": "fancy" } }] },
+    "error": "not a setting declared before it"
+  },
+  {
+    "name": "a slider whose steps are not a whole number",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "a", "type": "slider", "steps": 2.9, "range": {"min": 0, "max": 1}, "default": 1}]},
+    "error": "is not a whole number"
+  },
+  {
+    "name": "a setting test without a value on a button with values",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "mode", "type": "button", "values": {"low": {}, "high": {}}}, {"setting": "a", "type": "button", "condition": {"type": "setting", "target": "mode"}}]},
+    "error": "with 'true', which is not one of its values"
+  },
+  {
+    "name": "an empty object as a condition",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "a", "type": "button", "condition": {}}]},
+    "error": "needs a 'type'"
+  },
+  {
+    "name": "a folder in a folder",
+    "section": {"min_format": 1, "max_format": 1, "subpacks": [{"subpack": "overlays/a"}]},
+    "error": "is not a folder inside the pack"
+  },
+  {
+    "name": "a folder outside the pack",
+    "section": {"min_format": 1, "max_format": 1, "subpacks": [{"subpack": ".."}]},
+    "error": "is not a folder inside the pack"
+  },
+  {
+    "name": "a nested one_of",
+    "section": {"min_format": 1, "max_format": 1, "subpacks": [{"one_of": [{"one_of": [{"subpack": "a"}]}]}]},
+    "error": "unknown keys [one_of]"
+  },
+  {
+    "name": "a slider default outside its range",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "a", "type": "slider", "steps": 5, "range": {"min": 0, "max": 4}, "default": 5}]},
+    "error": "is not one of the steps"
+  },
+  {
+    "name": "a slider without a default",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "a", "type": "slider", "steps": 5, "range": {"min": 0, "max": 4}}]},
+    "error": "No key default"
+  },
+  {
+    "name": "a condition on the setting it belongs to",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "a", "type": "button", "condition": {"type": "setting", "target": "a"}}]},
+    "error": "not a setting declared before it"
+  },
+  {
+    "name": "a slider default written as text",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "a", "type": "slider", "steps": 5, "range": {"min": 0, "max": 4}, "default": "2"}]},
+    "error": "Not a number"
+  },
+  {
+    "name": "a slider label written in another spelling of its step",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "a", "type": "slider", "steps": 5, "range": {"min": 0, "max": 4}, "values": {"1.0": {}}, "default": 0}]},
+    "error": "not one of its steps"
+  }
+]

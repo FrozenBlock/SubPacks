@@ -1,0 +1,48 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="${mod_license}"
+issueTrackerURL="${issues_url}"
+
+[[mods]]
+    modId="${mod_id}"
+    version="${mod_version}"
+    displayName="${mod_name}"
+    displayURL="${mod_url}"
+    iconFile="assets/subpacks/icon.png"
+    authors="FrozenBlock"
+    description='''
+Settings for resource and data packs: toggles, choices and sliders that switch folders of the pack on and off, and a Data Packs screen in World Options.
+    '''
+
+[[mixins]]
+    config="subpacks.mixins.json"
+
+[[mixins]]
+    config="subpacks.ui.mixins.json"
+
+[[mixins]]
+    config="subpacks.neoforge.mixins.json"
+
+[modproperties.subpacks]
+    "sodium:config_api_user"="net.frozenblock.subpacks.impl.sodium.SubPacksSodiumConfig"
+
+[[ dependencies.subpacks ]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neoforge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[ dependencies.subpacks ]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[ dependencies.subpacks ]]
+    modId="sodium"
+    type="optional"
+    versionRange="${sodium_version_range}"
+    ordering="NONE"
+    side="CLIENT"

@@ -1,0 +1,103 @@
+[
+  {
+    "name": "plain, conditional, named by value and one_of",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "fancy", "type": "button" },
+        { "setting": "style", "type": "button", "values": { "round": {}, "square": {} } },
+        { "setting": "level", "type": "slider", "steps": 3, "range": { "min": 1, "max": 3 }, "default": 2 }
+      ],
+      "subpacks": [
+        { "subpack": "always" },
+        { "subpack": "fancy", "condition": { "type": "setting", "target": "fancy" } },
+        { "subpack": "leaves_%style%" },
+        { "subpack": "level_%level%_%style%" },
+        { "subpack": "other_%othermod:quality%" },
+        {
+          "one_of": [
+            { "subpack": "high", "condition": { "type": "setting", "target": "level", "operator": ">=", "value": 3 } },
+            { "subpack": "mid", "condition": { "type": "setting", "target": "level", "value": 2 } },
+            { "subpack": "low" }
+          ]
+        },
+        { "subpack": "always" }
+      ]
+    },
+    "cases": [
+      {
+        "mounted": ["always", "fancy", "leaves_round", "level_2_round", "mid"]
+      },
+      {
+        "settings": { "fancy": "false", "style": "square", "level": "3" },
+        "answers": { "setting othermod:quality": "high" },
+        "mounted": ["always", "leaves_square", "level_3_square", "other_high", "high"]
+      },
+      {
+        "settings": { "level": "1" },
+        "answers": { "setting othermod:quality": "bad/value" },
+        "mounted": ["always", "fancy", "leaves_round", "level_1_round", "low"]
+      }
+    ]
+  },
+  {
+    "name": "a folder named by a setting that does not apply is skipped",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "fancy", "type": "button" },
+        { "setting": "density", "type": "slider", "steps": 5, "range": { "min": 1, "max": 5 }, "default": 3, "condition": { "type": "setting", "target": "fancy" } }
+      ],
+      "subpacks": [
+        { "one_of": [{ "subpack": "density_%density%" }, { "subpack": "no_density" }] }
+      ]
+    },
+    "cases": [
+      { "mounted": ["density_3"] },
+      { "settings": { "fancy": "false" }, "mounted": ["no_density"] }
+    ]
+  },
+  {
+    "name": "subpacks without settings",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "subpacks": [
+        { "subpack": "sodium_compat", "condition": { "type": "mod", "target": "sodium" } },
+        { "subpack": "biomes", "condition": { "type": "registry", "target": "minecraft:worldgen/biome", "value": "wilderwild:cypress_wetlands" } }
+      ]
+    },
+    "cases": [
+      { "mounted": [] },
+      {
+        "answers": { "mod sodium": "true", "registry minecraft:worldgen/biome wilderwild:cypress_wetlands": "true" },
+        "mounted": ["sodium_compat", "biomes"]
+      }
+    ]
+  },
+  {
+    "name": "one_of mounts its first match even when that folder is already mounted, and an empty one_of mounts nothing",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "fancy", "type": "button"}], "subpacks": [{"subpack": "a"}, {"one_of": [{"subpack": "a"}, {"subpack": "b"}]}, {"one_of": [{"subpack": "a", "condition": {"type": "setting", "target": "fancy", "value": false}}, {"subpack": "c"}]}, {"one_of": []}]},
+    "cases": [
+      {"mounted": ["a", "c"]},
+      {"settings": {"fancy": "false"}, "mounted": ["a"]}
+    ]
+  },
+  {
+    "name": "a folder named by another setting is not mounted when the value would make it '..', '.' or empty",
+    "section": {"min_format": 1, "max_format": 1, "subpacks": [{"subpack": "%othermod:dir%"}, {"one_of": [{"subpack": "%othermod:dir%"}, {"subpack": "fallback"}]}, {"subpack": "..%othermod:dir%"}]},
+    "cases": [
+      {"answers": {"setting othermod:dir": ".."}, "mounted": ["fallback"]},
+      {"answers": {"setting othermod:dir": "."}, "mounted": ["fallback"]},
+      {"answers": {"setting othermod:dir": ""}, "mounted": ["fallback"]},
+      {"answers": {"setting othermod:dir": "a.b"}, "mounted": ["a.b", "..a.b"]}
+    ]
+  },
+  {
+    "name": "a folder named by a pack file's setting, with spaces",
+    "section": {"min_format": 1, "max_format": 1, "subpacks": [{"subpack": "leaves_%file/Leafy Leaves*:style%"}]},
+    "cases": [
+      {"answers": {"setting file/Leafy Leaves*:style": "round"}, "mounted": ["leaves_round"]},
+      {"mounted": []}
+    ]
+  }
+]

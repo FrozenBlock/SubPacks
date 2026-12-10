@@ -1,0 +1,546 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SubPacks pack settings",
+  "type": "object",
+  "description": "pack.mcmeta with a subpacks section.",
+  "properties": {
+    "subpacks": {
+      "$ref": "#/$defs/section"
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "properties": {
+        "min_format": {
+          "type": "integer",
+          "description": "The oldest SubPacks format the pack was made for; this SubPacks uses 1."
+        },
+        "max_format": {
+          "type": "integer",
+          "description": "The newest SubPacks format the pack was made for, at least min_format."
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_][a-z0-9_.-]*$",
+          "description": "The namespace other packs read this pack's settings by, and a name pack tests can match."
+        },
+        "video_settings": {
+          "type": "boolean",
+          "description": "Also list these settings in Video Settings, and as a page of Sodium's options."
+        },
+        "settings": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "description": "A switch, or a button that cycles through up to 8 values.",
+                "properties": {
+                  "setting": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$",
+                    "description": "The id; lowercase letters, digits and underscores."
+                  },
+                  "category": {
+                    "type": "string",
+                    "description": "Translation key of the heading the setting shows under."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Translation key."
+                  },
+                  "tooltip": {
+                    "type": "string",
+                    "description": "Translation key."
+                  },
+                  "impact": {
+                    "$ref": "#/$defs/impact"
+                  },
+                  "condition": {
+                    "$ref": "#/$defs/condition"
+                  },
+                  "type": {
+                    "const": "button"
+                  },
+                  "values": {
+                    "type": "object",
+                    "description": "Value id to its name and tooltip, 2 to 8 of them. Leave out for an on/off switch.",
+                    "additionalProperties": {
+                      "$ref": "#/$defs/label"
+                    },
+                    "propertyNames": {
+                      "pattern": "^[a-z0-9_]+$"
+                    },
+                    "minProperties": 2,
+                    "maxProperties": 8
+                  },
+                  "default": {
+                    "type": [
+                      "boolean",
+                      "string",
+                      "number"
+                    ],
+                    "description": "true or false for a switch; for a button with values, one of them, the first when left out."
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "setting",
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "description": "A slider over evenly spaced numbers.",
+                "properties": {
+                  "setting": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$",
+                    "description": "The id; lowercase letters, digits and underscores."
+                  },
+                  "category": {
+                    "type": "string",
+                    "description": "Translation key of the heading the setting shows under."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Translation key."
+                  },
+                  "tooltip": {
+                    "type": "string",
+                    "description": "Translation key."
+                  },
+                  "impact": {
+                    "$ref": "#/$defs/impact"
+                  },
+                  "condition": {
+                    "$ref": "#/$defs/condition"
+                  },
+                  "type": {
+                    "const": "slider"
+                  },
+                  "values": {
+                    "type": "object",
+                    "description": "Labels for particular steps.",
+                    "additionalProperties": {
+                      "$ref": "#/$defs/label"
+                    }
+                  },
+                  "steps": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 128
+                  },
+                  "range": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "number"
+                      },
+                      "max": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "min",
+                      "max"
+                    ]
+                  },
+                  "default": {
+                    "type": "number",
+                    "description": "One of the steps."
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "setting",
+                  "type",
+                  "steps",
+                  "range",
+                  "default"
+                ]
+              }
+            ]
+          }
+        },
+        "subpacks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/subpack"
+              },
+              {
+                "type": "object",
+                "description": "Mounts the first of these whose condition holds.",
+                "properties": {
+                  "one_of": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/subpack"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "one_of"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "min_format",
+        "max_format"
+      ],
+      "description": "Settings the player changes from the cog next to the pack, and the subpacks they mount."
+    },
+    "subpack": {
+      "type": "object",
+      "description": "A folder of the pack, mounted over it while the condition holds. %setting% in the name stands for that setting's value, %namespace:setting% for another pack's or a mod's.",
+      "properties": {
+        "subpack": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/condition"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "subpack"
+      ]
+    },
+    "condition": {
+      "description": "A list of tests that must all hold, or a single test. A test of something missing fails, whichever operator it uses.",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/test"
+          }
+        },
+        {
+          "$ref": "#/$defs/test"
+        }
+      ]
+    },
+    "test": {
+      "description": "A test with a type and a target, or a group of tests.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "setting",
+                "subpacks:setting"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "description": "This pack's setting, or namespace:setting for another pack's or a mod's (minecraft:... for the game's options)."
+            },
+            "operator": {
+              "$ref": "#/$defs/operator"
+            },
+            "value": {
+              "$ref": "#/$defs/values"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "mod",
+                "subpacks:mod"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "description": "A mod id."
+            },
+            "operator": {
+              "$ref": "#/$defs/equality"
+            },
+            "value": {
+              "type": "boolean",
+              "description": "true when left out; false tests that the mod is missing."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "pack",
+                "subpacks:pack"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "description": "A pack id, file name or the id a pack gives itself; * and ? are wildcards and case does not matter."
+            },
+            "operator": {
+              "$ref": "#/$defs/equality"
+            },
+            "value": {
+              "type": "boolean",
+              "description": "true when left out; false tests that no enabled pack matches."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "config",
+                "subpacks:config"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "description": "A file in the config folder and a key, such as sodium-options.json:quality.weather_quality."
+            },
+            "operator": {
+              "$ref": "#/$defs/operator"
+            },
+            "value": {
+              "$ref": "#/$defs/values"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "registry",
+                "subpacks:registry"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "description": "A registry id, such as minecraft:block. In a world, the registries the server synced count too, such as minecraft:worldgen/biome."
+            },
+            "operator": {
+              "$ref": "#/$defs/equality"
+            },
+            "value": {
+              "description": "The entries to look for: == holds when the registry has any of them, != when it has none.",
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "feature",
+                "subpacks:feature"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "description": "A feature flag, such as minecraft:trade_rebalance. Outside a world, the default flags are enabled."
+            },
+            "operator": {
+              "$ref": "#/$defs/equality"
+            },
+            "value": {
+              "type": "boolean",
+              "description": "true when left out; false tests that the flag is off."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "description": "A test type a mod registers, named by its id.",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^(?!subpacks:|minecraft:)[a-z0-9_.-]+:[a-z0-9_./-]+$"
+            },
+            "target": {
+              "type": "string"
+            },
+            "operator": {
+              "$ref": "#/$defs/operator"
+            },
+            "value": {
+              "$ref": "#/$defs/values"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "description": "All of these.",
+          "properties": {
+            "all_of": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/test"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "all_of"
+          ]
+        },
+        {
+          "type": "object",
+          "description": "Any of these.",
+          "properties": {
+            "any_of": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/test"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "any_of"
+          ]
+        },
+        {
+          "type": "object",
+          "description": "None of these.",
+          "properties": {
+            "none_of": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/test"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "none_of"
+          ]
+        }
+      ]
+    },
+    "values": {
+      "description": "One value or several; true when left out. The number operators take one number.",
+      "oneOf": [
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "operator": {
+      "description": "== (the default) or != for any value; >, >=, < and <= compare numbers.",
+      "enum": [
+        "==",
+        "!=",
+        ">",
+        ">=",
+        "<",
+        "<="
+      ]
+    },
+    "equality": {
+      "description": "== (the default) or !=.",
+      "enum": [
+        "==",
+        "!="
+      ]
+    },
+    "impact": {
+      "description": "Shown in the tooltip.",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "varies"
+      ]
+    },
+    "label": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Translation key."
+        },
+        "tooltip": {
+          "type": "string",
+          "description": "Translation key."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "an empty section",
+    "section": { "min_format": 1, "max_format": 1 }
+  },
+  {
+    "name": "an id, video settings and labels",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "id": "leafy",
+      "video_settings": true,
+      "settings": [
+        {
+          "setting": "style",
+          "type": "button",
+          "category": "leafy.style",
+          "name": "leafy.style.name",
+          "tooltip": "leafy.style.tooltip",
+          "impact": "medium",
+          "values": { "round": { "name": "leafy.round" }, "square": { "tooltip": "leafy.square.tooltip" } },
+          "default": "square"
+        },
+        {
+          "setting": "density",
+          "type": "slider",
+          "category": "leafy.style",
+          "impact": "high",
+          "steps": 5,
+          "range": { "min": 1, "max": 5 },
+          "values": { "1": { "name": "leafy.sparse" }, "5": { "name": "leafy.dense" } },
+          "default": 3
+        }
+      ]
+    },
+    "cases": [
+      { "active": { "style": "square", "density": "3" } }
+    ]
+  },
+  {
+    "name": "defaults, stored values and values that are not taken",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "toggle", "type": "button" },
+        { "setting": "off_toggle", "type": "button", "default": false },
+        { "setting": "style", "type": "button", "values": { "round": {}, "square": {} } },
+        { "setting": "picked", "type": "button", "values": { "a": {}, "b": {}, "c": {} }, "default": "b" },
+        { "setting": "level", "type": "slider", "steps": 5, "range": { "min": 0, "max": 4 }, "default": 2 },
+        { "setting": "thirds", "type": "slider", "steps": 4, "range": { "min": 0, "max": 1 }, "default": 0.333 },
+        { "setting": "signed", "type": "slider", "steps": 3, "range": { "min": -1, "max": 1 }, "default": 0 }
+      ]
+    },
+    "cases": [
+      {
+        "active": { "toggle": "true", "off_toggle": "false", "style": "round", "picked": "b", "level": "2", "thirds": "0.333", "signed": "0" }
+      },
+      {
+        "settings": { "toggle": "false", "style": "square", "level": "4", "thirds": "0.667", "signed": "-1" },
+        "active": { "toggle": "false", "off_toggle": "false", "style": "square", "picked": "b", "level": "4", "thirds": "0.667", "signed": "-1" }
+      },
+      {
+        "settings": { "toggle": "yes", "style": "oval", "level": "2.5", "thirds": "0.33", "signed": "5" },
+        "active": { "toggle": "true", "off_toggle": "false", "style": "round", "picked": "b", "level": "2", "thirds": "0.333", "signed": "0" }
+      }
+    ]
+  },
+  {
+    "name": "a button default written as a number",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "n", "type": "button", "values": {"0": {}, "1": {}, "2": {}}, "default": 2}]},
+    "cases": [
+      {"active": {"n": "2"}}
+    ]
+  },
+  {
+    "name": "the largest button and slider, the closest steps, and slider values in folder names",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "eight", "type": "button", "values": {"a": {}, "b": {}, "c": {}, "d": {}, "e": {}, "f": {}, "g": {}, "h": {}}, "default": "h"}, {"setting": "fine", "type": "slider", "steps": 128, "range": {"min": 0, "max": 127}, "default": 127}, {"setting": "two", "type": "slider", "steps": 2, "range": {"min": -0.5, "max": 0.5}, "default": -0.5}, {"setting": "close", "type": "slider", "steps": 101, "range": {"min": 0, "max": 0.1}, "default": 0.05}], "subpacks": [{"subpack": "eight_%eight%"}, {"subpack": "fine_%fine%"}, {"subpack": "two_%two%"}, {"subpack": "close_%close%"}]},
+    "cases": [
+      {"active": {"eight": "h", "fine": "127", "two": "-0.5", "close": "0.05"}, "mounted": ["eight_h", "fine_127", "two_-0.5", "close_0.05"]},
+      {"settings": {"eight": "a", "fine": "64", "two": "0.5", "close": "0.001"}, "active": {"eight": "a", "fine": "64", "two": "0.5", "close": "0.001"}, "mounted": ["eight_a", "fine_64", "two_0.5", "close_0.001"]}
+    ]
+  },
+  {
+    "name": "stored values are taken only as the setting writes them",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "level", "type": "slider", "steps": 5, "range": {"min": 0, "max": 4}, "default": 1}, {"setting": "toggle", "type": "button"}]},
+    "cases": [
+      {"settings": {"level": "2.0", "toggle": "FALSE"}, "active": {"level": "1", "toggle": "true"}},
+      {"settings": {"level": "02", "toggle": "false"}, "active": {"level": "1", "toggle": "false"}},
+      {"settings": {"level": " 2"}, "active": {"level": "1", "toggle": "true"}},
+      {"settings": {"level": "2"}, "active": {"level": "2", "toggle": "true"}}
+    ]
+  },
+  {
+    "name": "null is the same as leaving a key out, and empty values make a switch",
+    "section": {"min_format": 1, "max_format": 1, "id": null, "settings": [{"setting": "style", "type": "button", "values": {"round": {}, "square": {}}, "default": null, "condition": null, "category": null}, {"setting": "switch", "type": "button", "values": null}, {"setting": "off_switch", "type": "button", "values": {}, "default": false}], "subpacks": [{"subpack": "x", "condition": null}]},
+    "cases": [
+      {"active": {"style": "round", "switch": "true", "off_switch": "false"}, "mounted": ["x"]},
+      {"settings": {"switch": "false", "off_switch": "true"}, "active": {"style": "round", "switch": "false", "off_switch": "true"}, "mounted": ["x"]}
+    ]
+  },
+  {
+    "name": "a pack made for other formats still reads, by this format's rules",
+    "section": { "min_format": 2, "max_format": 3, "settings": [{ "setting": "fancy", "type": "button" }], "subpacks": [{ "subpack": "fancy", "condition": { "type": "setting", "target": "fancy" } }] },
+    "cases": [{ "active": { "fancy": "true" }, "mounted": ["fancy"] }]
+  },
+  {
+    "name": "a section that leaves out its formats still reads; the pack screen marks it",
+    "section": { "settings": [{ "setting": "fancy", "type": "button" }] },
+    "cases": [{ "active": { "fancy": "true" } }]
+  }
+]

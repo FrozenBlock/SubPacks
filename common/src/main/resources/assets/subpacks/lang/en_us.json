@@ -1,0 +1,35 @@
+{
+  "options.subpacks": "Pack Settings",
+  "options.subpacks.none": "No enabled resource pack declares any settings",
+  "options.subpacks.broken": "This pack's settings could not be read: %s",
+
+  "options.subpacks.impact": "Performance impact: %s",
+  "options.subpacks.impact.low": "Low",
+  "options.subpacks.impact.medium": "Medium",
+  "options.subpacks.impact.high": "High",
+  "options.subpacks.impact.varies": "Varies",
+
+  "options.subpacks.sodium.version": "Resource Pack",
+  "options.subpacks.sodium.tooltip": "A setting provided by the %s resource pack.",
+  "options.subpacks.sodium.page": "Pack Settings",
+
+  "pack.subpacks.incompatible.new": "(Made for a newer version of %s)",
+  "pack.subpacks.incompatible.old": "(Made for an older version of %s)",
+  "pack.subpacks.incompatible.unknown": "(Broken or made for an unknown version of %s)",
+  "pack.subpacks.incompatible.confirm.new": "This pack was made for a newer version of %s and may not work correctly.",
+  "pack.subpacks.incompatible.confirm.old": "This pack was made for an older version of %s and may no longer work correctly.",
+  "pack.subpacks.incompatible.confirm.unknown": "This pack is broken or made for an unknown version of %s and may not work correctly.",
+
+  "subpacks.dataPacks.missing": "SubPacks is not installed on this server",
+  "subpacks.dataPacks.permission": "Only operators can change the data packs",
+  "subpacks.dataPacks.hardcore": "Data packs cannot be changed in a hardcore world",
+  "subpacks.dataPacks.changed": "The data packs changed while the screen was open; open it again to see them",
+  "subpacks.dataPacks.saved": "Saved the data pack settings",
+  "subpacks.dataPacks.copyFailed": "Could not copy %s from the server's data pack folder into the world",
+  "subpacks.dataPacks.reopen": "Some changes may only take effect once the world is reopened",
+  "subpacks.dataPacks.restart": "Some changes may only take effect once the server restarts",
+
+  "subpacks.dataPacks.remove.title": "Remove this data pack?",
+  "subpacks.dataPacks.remove.message": "This world has been using %s. Removing a data pack can cause problems: anything it added, such as enchantments, biomes or dimensions, may be lost or break.",
+  "subpacks.dataPacks.remove.confirm": "Remove"
+}

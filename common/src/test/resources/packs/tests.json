@@ -1,0 +1,97 @@
+[
+  {
+    "name": "SubPacks' own test types, and ones mods register",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "has_sodium", "type": "button", "condition": { "type": "mod", "target": "sodium" } },
+        { "setting": "no_iris", "type": "button", "condition": { "type": "mod", "target": "iris", "value": false } },
+        { "setting": "not_iris", "type": "button", "condition": { "type": "subpacks:mod", "target": "iris", "operator": "!=" } },
+        { "setting": "fresh", "type": "button", "condition": { "type": "pack", "target": "Fresh Animations*" } },
+        { "setting": "weather", "type": "button", "condition": { "type": "config", "target": "sodium-options.json:quality.weather_quality", "value": ["fancy", "default"] } },
+        { "setting": "distance", "type": "button", "condition": { "type": "config", "target": "mymod.toml:render.distance", "operator": ">=", "value": 8 } },
+        { "setting": "stone", "type": "button", "condition": { "type": "registry", "target": "minecraft:block", "value": "minecraft:stone" } },
+        { "setting": "either_log", "type": "button", "condition": { "type": "registry", "target": "minecraft:block", "value": ["wilderwild:baobab_log", "wilderwild:cypress_log"] } },
+        { "setting": "no_logs", "type": "button", "condition": { "type": "registry", "target": "minecraft:block", "operator": "!=", "value": ["wilderwild:baobab_log", "wilderwild:cypress_log"] } },
+        { "setting": "trade", "type": "button", "condition": { "type": "feature", "target": "minecraft:trade_rebalance" } },
+        { "setting": "addon_state", "type": "button", "condition": { "type": "conformance:state", "target": "x" } },
+        { "setting": "addon_value", "type": "button", "condition": { "type": "conformance:value", "target": "x", "operator": ">", "value": 2 } },
+        { "setting": "addon_contains", "type": "button", "condition": { "type": "conformance:contains", "target": "x", "value": ["a", "b"] } },
+        { "setting": "unregistered", "type": "button", "condition": { "type": "othermod:thing", "target": "x" } },
+        { "setting": "unregistered_none", "type": "button", "condition": { "none_of": [{ "type": "othermod:thing", "target": "x" }] } }
+      ]
+    },
+    "cases": [
+      {
+        "answers": {
+          "mod sodium": "true",
+          "mod iris": "false",
+          "pack Fresh Animations*": "true",
+          "config sodium-options.json:quality.weather_quality": "fancy",
+          "config mymod.toml:render.distance": "12",
+          "registry minecraft:block minecraft:stone": "true",
+          "registry minecraft:block wilderwild:baobab_log": "false",
+          "registry minecraft:block wilderwild:cypress_log": "true",
+          "feature minecraft:trade_rebalance": "false",
+          "conformance:state x": "true",
+          "conformance:value x": "3",
+          "conformance:contains x a": "false",
+          "conformance:contains x b": "true",
+          "othermod:thing x": "true"
+        },
+        "active": {
+          "has_sodium": "true", "no_iris": "true", "not_iris": "true", "fresh": "true", "weather": "true", "distance": "true",
+          "stone": "true", "either_log": "true", "addon_state": "true", "addon_value": "true", "addon_contains": "true",
+          "unregistered_none": "true"
+        }
+      },
+      {
+        "active": { "unregistered_none": "true" }
+      },
+      {
+        "answers": {
+          "mod sodium": "false",
+          "mod iris": "true",
+          "registry minecraft:block wilderwild:baobab_log": "false",
+          "registry minecraft:block wilderwild:cypress_log": "false",
+          "feature minecraft:trade_rebalance": "true",
+          "conformance:value x": "2",
+          "conformance:contains x a": "false",
+          "conformance:contains x b": "false"
+        },
+        "active": { "no_logs": "true", "trade": "true", "unregistered_none": "true" }
+      },
+      {
+        "answers": {
+          "registry minecraft:block wilderwild:baobab_log": "false",
+          "conformance:contains x a": "true"
+        },
+        "active": { "unregistered_none": "true" }
+      }
+    ]
+  },
+  {
+    "name": "a value test without a value compares with true, and text compares exactly",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "on", "type": "button", "condition": {"type": "conformance:value", "target": "x"}}, {"setting": "fancy", "type": "button", "condition": {"type": "conformance:value", "target": "y", "value": "fancy"}}, {"setting": "big", "type": "button", "condition": {"type": "conformance:value", "target": "z", "operator": ">", "value": 1}}]},
+    "cases": [
+      {"answers": {"conformance:value x": "true", "conformance:value y": "fancy", "conformance:value z": "2"}, "active": {"on": "true", "fancy": "true", "big": "true"}},
+      {"answers": {"conformance:value x": "TRUE", "conformance:value y": "Fancy", "conformance:value z": "lots"}, "active": {}},
+      {"answers": {"conformance:value x": "1", "conformance:value y": " fancy", "conformance:value z": "1e1"}, "active": {"big": "true"}}
+    ]
+  },
+  {
+    "name": "a feature flag outside minecraft is not checked when the pack is read",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "update", "type": "button", "condition": {"type": "feature", "target": "frozenlib:no_such_flag_yet"}}]},
+    "cases": [
+      {"active": {}},
+      {"answers": {"feature frozenlib:no_such_flag_yet": "true"}, "active": {"update": "true"}}
+    ]
+  },
+  {
+    "name": "a feature flag the game does not have fails its test, rather than refusing the pack",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "a", "type": "button", "condition": {"type": "feature", "target": "minecraft:no_such_flag"}}]},
+    "cases": [
+      {"active": {}}
+    ]
+  }
+]

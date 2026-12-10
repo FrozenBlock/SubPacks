@@ -1,0 +1,21 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "net.frozenblock.subpacks.mixin.ui",
+  "compatibilityLevel": "JAVA_25",
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "CreateWorldScreenMixin",
+    "PackEntryMixin",
+    "PackSelectionModelMixin",
+    "PackSelectionScreenAccessor",
+    "PackSelectionScreenMixin",
+    "PackSelectionScreenWatcherMixin",
+    "TransferableSelectionListAccessor",
+    "VideoSettingsScreenMixin",
+    "WorldCreationUiStateMixin",
+    "WorldOptionsScreenMixin"
+  ]
+}

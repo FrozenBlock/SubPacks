@@ -1,0 +1,168 @@
+[
+  {
+    "name": "the pack's own settings, with every operator",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "fancy", "type": "button" },
+        { "setting": "density", "type": "slider", "steps": 5, "range": { "min": 1, "max": 5 }, "default": 3, "condition": [{ "type": "setting", "target": "fancy" }] },
+        { "setting": "dense_extra", "type": "button", "condition": { "type": "setting", "target": "density", "operator": ">=", "value": 4 } },
+        { "setting": "mode", "type": "button", "values": { "low": {}, "mid": {}, "high": {} }, "default": "mid" },
+        { "setting": "not_low", "type": "button", "condition": { "type": "setting", "target": "mode", "operator": "!=", "value": "low" } },
+        { "setting": "low_or_high", "type": "button", "condition": { "type": "setting", "target": "mode", "value": ["low", "high"] } },
+        { "setting": "below_three", "type": "button", "condition": { "type": "setting", "target": "density", "operator": "<", "value": 3 } },
+        { "setting": "at_most_three", "type": "button", "condition": { "type": "setting", "target": "density", "operator": "<=", "value": 3 } },
+        { "setting": "above_three", "type": "button", "condition": { "type": "setting", "target": "density", "operator": ">", "value": 3 } },
+        { "setting": "fancy_off", "type": "button", "condition": { "type": "setting", "target": "fancy", "value": false } }
+      ]
+    },
+    "cases": [
+      {
+        "active": { "fancy": "true", "density": "3", "mode": "mid", "not_low": "true", "at_most_three": "true" }
+      },
+      {
+        "settings": { "fancy": "false" },
+        "active": { "fancy": "false", "mode": "mid", "not_low": "true", "fancy_off": "true" }
+      },
+      {
+        "settings": { "density": "5", "mode": "low" },
+        "active": { "fancy": "true", "density": "5", "dense_extra": "true", "mode": "low", "low_or_high": "true", "above_three": "true" }
+      }
+    ]
+  },
+  {
+    "name": "groups and lists",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "a", "type": "button" },
+        { "setting": "b", "type": "button", "default": false },
+        { "setting": "all", "type": "button", "condition": { "all_of": [{ "type": "setting", "target": "a" }, { "type": "setting", "target": "b" }] } },
+        { "setting": "any", "type": "button", "condition": { "any_of": [{ "type": "setting", "target": "a" }, { "type": "setting", "target": "b" }] } },
+        { "setting": "none", "type": "button", "condition": { "none_of": [{ "type": "setting", "target": "a" }, { "type": "setting", "target": "b" }] } },
+        { "setting": "list", "type": "button", "condition": [{ "type": "setting", "target": "a" }, { "type": "setting", "target": "b", "value": false }] },
+        {
+          "setting": "nested",
+          "type": "button",
+          "condition": { "any_of": [{ "all_of": [{ "type": "setting", "target": "a" }, { "type": "setting", "target": "b" }] }, { "none_of": [{ "type": "setting", "target": "a" }] }] }
+        },
+        { "setting": "empty_groups", "type": "button", "condition": [{ "all_of": [] }, { "none_of": [] }] },
+        { "setting": "empty_any", "type": "button", "condition": { "any_of": [] } }
+      ]
+    },
+    "cases": [
+      {
+        "active": { "a": "true", "b": "false", "any": "true", "list": "true", "empty_groups": "true" }
+      },
+      {
+        "settings": { "a": "false" },
+        "active": { "a": "false", "b": "false", "none": "true", "nested": "true", "empty_groups": "true" }
+      },
+      {
+        "settings": { "b": "true" },
+        "active": { "a": "true", "b": "true", "all": "true", "any": "true", "nested": "true", "empty_groups": "true" }
+      }
+    ]
+  },
+  {
+    "name": "a missing value fails whatever the operator, and none_of turns that around",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "eq", "type": "button", "condition": { "type": "setting", "target": "othermod:thing" } },
+        { "setting": "ne", "type": "button", "condition": { "type": "setting", "target": "othermod:thing", "operator": "!=", "value": "x" } },
+        { "setting": "gt", "type": "button", "condition": { "type": "setting", "target": "othermod:thing", "operator": ">", "value": 1 } },
+        { "setting": "none", "type": "button", "condition": { "none_of": [{ "type": "setting", "target": "othermod:thing" }] } }
+      ]
+    },
+    "cases": [
+      { "active": { "none": "true" } },
+      { "answers": { "setting othermod:thing": "true" }, "active": { "eq": "true", "ne": "true" } },
+      { "answers": { "setting othermod:thing": "1.0" }, "active": { "ne": "true", "none": "true" } },
+      { "answers": { "setting othermod:thing": "2" }, "active": { "ne": "true", "gt": "true", "none": "true" } }
+    ]
+  },
+  {
+    "name": "numbers match however they are written",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "one", "type": "button", "condition": { "type": "setting", "target": "othermod:scale", "value": 1 } },
+        { "setting": "one_text", "type": "button", "condition": { "type": "setting", "target": "othermod:scale", "value": "1.00" } },
+        { "setting": "sixteen", "type": "button", "condition": { "type": "setting", "target": "othermod:mask", "value": 16 } },
+        { "setting": "half", "type": "button", "condition": { "type": "setting", "target": "othermod:ratio", "operator": ">=", "value": 0.5 } }
+      ]
+    },
+    "cases": [
+      {
+        "answers": { "setting othermod:scale": "1.0", "setting othermod:mask": "0x10", "setting othermod:ratio": "0.50" },
+        "active": { "one": "true", "one_text": "true", "sixteen": "true", "half": "true" }
+      },
+      {
+        "answers": { "setting othermod:scale": "1.5", "setting othermod:mask": "15", "setting othermod:ratio": "0.4999" },
+        "active": {}
+      }
+    ]
+  },
+  {
+    "name": "another pack's setting, by namespace or by file name with spaces",
+    "section": {
+      "min_format": 1, "max_format": 1,
+      "settings": [
+        { "setting": "by_id", "type": "button", "condition": { "type": "setting", "target": "leafy:density", "operator": ">=", "value": 4 } },
+        { "setting": "by_file", "type": "button", "condition": { "type": "setting", "target": "file/Leafy Leaves*:density", "value": 2 } },
+        { "setting": "game", "type": "button", "condition": { "type": "setting", "target": "minecraft:renderClouds", "value": "fast" } }
+      ]
+    },
+    "cases": [
+      {
+        "answers": { "setting leafy:density": "5", "setting file/Leafy Leaves*:density": "2", "setting minecraft:renderClouds": "fast" },
+        "active": { "by_id": "true", "by_file": "true", "game": "true" }
+      },
+      { "answers": { "setting leafy:density": "3" }, "active": {} }
+    ]
+  },
+  {
+    "name": "a setting that does not apply reads as missing to later settings and to subpacks, whatever value it has stored",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "fancy", "type": "button"}, {"setting": "density", "type": "slider", "steps": 5, "range": {"min": 1, "max": 5}, "default": 3, "condition": {"type": "setting", "target": "fancy"}}, {"setting": "dense", "type": "button", "condition": {"type": "setting", "target": "density", "operator": ">=", "value": 4}}, {"setting": "not_five", "type": "button", "condition": {"type": "setting", "target": "density", "operator": "!=", "value": 5}}, {"setting": "not_dense", "type": "button", "condition": {"none_of": [{"type": "setting", "target": "density", "operator": ">=", "value": 4}]}}], "subpacks": [{"subpack": "dense", "condition": {"type": "setting", "target": "density", "operator": ">=", "value": 4}}, {"subpack": "not_five", "condition": {"type": "setting", "target": "density", "operator": "!=", "value": 5}}, {"subpack": "sparse", "condition": {"none_of": [{"type": "setting", "target": "density", "operator": ">=", "value": 4}]}}]},
+    "cases": [
+      {"settings": {"density": "5"}, "active": {"fancy": "true", "density": "5", "dense": "true"}, "mounted": ["dense"]},
+      {"settings": {"fancy": "false", "density": "5"}, "active": {"fancy": "false", "not_dense": "true"}, "mounted": ["sparse"]},
+      {"settings": {"density": "2"}, "active": {"fancy": "true", "density": "2", "not_five": "true", "not_dense": "true"}, "mounted": ["not_five", "sparse"]}
+    ]
+  },
+  {
+    "name": "numbers written as JSON numbers match the pack's own values, and a number operator needs only one value to be a number",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "size", "type": "button", "values": {"off": {}, "2": {}, "4": {}}, "default": "2"}, {"setting": "big", "type": "button", "condition": {"type": "setting", "target": "size", "operator": ">", "value": 2}}, {"setting": "small", "type": "button", "condition": {"type": "setting", "target": "size", "operator": "<=", "value": 2}}, {"setting": "four", "type": "button", "condition": {"type": "setting", "target": "size", "value": 4.0}}, {"setting": "level", "type": "slider", "steps": 5, "range": {"min": 0, "max": 4}, "default": 2}, {"setting": "two", "type": "button", "condition": {"type": "setting", "target": "level", "value": 2.0}}, {"setting": "beyond", "type": "button", "condition": {"type": "setting", "target": "level", "operator": ">=", "value": 7}}, {"setting": "above", "type": "button", "condition": {"type": "setting", "target": "level", "operator": ">", "value": -10}}]},
+    "cases": [
+      {"active": {"size": "2", "small": "true", "level": "2", "two": "true", "above": "true"}},
+      {"settings": {"size": "4", "level": "4"}, "active": {"size": "4", "big": "true", "four": "true", "level": "4", "above": "true"}},
+      {"settings": {"size": "off"}, "active": {"size": "off", "level": "2", "two": "true", "above": "true"}}
+    ]
+  },
+  {
+    "name": "comparing a slider with a number written as text in another spelling",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "level", "type": "slider", "steps": 5, "range": {"min": 0, "max": 4}, "default": 2}, {"setting": "a", "type": "button", "condition": {"type": "setting", "target": "level", "value": "2.0"}}]},
+    "cases": [
+      {"active": {"level": "2", "a": "true"}},
+      {"settings": {"level": "3"}, "active": {"level": "3"}}
+    ]
+  },
+  {
+    "name": "!= with a list holds only when the setting is none of them",
+    "section": {"min_format": 1, "max_format": 1, "settings": [{"setting": "mode", "type": "button", "values": {"low": {}, "mid": {}, "high": {}}}, {"setting": "middling", "type": "button", "condition": {"type": "setting", "target": "mode", "operator": "!=", "value": ["low", "high"]}}, {"setting": "plain", "type": "button", "condition": {"type": "setting", "target": "othermod:style", "operator": "!=", "value": ["fancy", 2]}}]},
+    "cases": [
+      {"answers": {"setting othermod:style": "fancy"}, "active": {"mode": "low"}},
+      {"settings": {"mode": "mid"}, "answers": {"setting othermod:style": "fast"}, "active": {"mode": "mid", "middling": "true", "plain": "true"}},
+      {"settings": {"mode": "high"}, "answers": {"setting othermod:style": "2.0"}, "active": {"mode": "high"}}
+    ]
+  },
+  {
+    "name": "a pack naming its own id reads it as another pack's setting, in any order",
+    "section": {"min_format": 1, "max_format": 1, "id": "leafy-leaves.v2", "settings": [{"setting": "density", "type": "slider", "steps": 5, "range": {"min": 1, "max": 5}, "default": 5}, {"setting": "dense", "type": "button", "condition": {"type": "setting", "target": "leafy-leaves.v2:density", "operator": ">=", "value": 4}}, {"setting": "early", "type": "button", "condition": {"type": "setting", "target": "leafy-leaves.v2:late"}}, {"setting": "late", "type": "button"}], "subpacks": [{"one_of": [{"subpack": "d_%leafy-leaves.v2:density%"}, {"subpack": "d_%density%"}]}]},
+    "cases": [
+      {"active": {"density": "5", "late": "true"}, "mounted": ["d_5"]},
+      {"answers": {"setting leafy-leaves.v2:density": "4", "setting leafy-leaves.v2:late": "true"}, "active": {"density": "5", "dense": "true", "early": "true", "late": "true"}, "mounted": ["d_4"]}
+    ]
+  }
+]

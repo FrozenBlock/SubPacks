@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "net.frozenblock.subpacks.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "FileResourcesSupplierAccessor",
+    "MinecraftServerMixin",
+    "OverlayedPackResourcesAccessor",
+    "OverlayedPackResourcesMixin",
+    "PackMixin",
+    "PackRepositoryAccessor",
+    "PackRepositoryMixin",
+    "PathResourcesSupplierAccessor",
+    "ServerPacksSourceMixin"
+  ],
+  "client": [
+    "MinecraftMixin",
+    "ReloadableResourceManagerMixin"
+  ]
+}
